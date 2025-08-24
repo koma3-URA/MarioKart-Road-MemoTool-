@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>マリオカートワールド 道コースメモ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>マリオカートワールド 道コースメモ</h1>
+
+        <div class="card">
+            <h2>コース管理</h2>
+            
+            <div class="management-section">
+                <label for="new-start-point-input">新しい始点を追加</label>
+                <div class="course-input-group">
+                    <input type="text" id="new-start-point-input" placeholder="新しい始点名（例: マリオサーキット）">
+                    <button id="add-start-point-btn">始点を追加</button>
+                </div>
+            </div>
+    
+            <hr class="divider" style="margin: 25px 0; border-color: var(--border-color);">
+    
+            <div class="management-section">
+                <label for="manage-start-point-select">管理する始点を選択</label>
+                <select id="manage-start-point-select">
+                    <option value="">選択してください...</option>
+                </select>
+    
+                <div id="end-point-management-area" style="display: none; margin-top: 20px;">
+                    <label for="new-end-point-input">この始点に終点を追加</label>
+                    <div class="course-input-group">
+                        <input type="text" id="new-end-point-input" placeholder="対応する終点名（例: a1）">
+                        <button id="add-end-point-btn">終点を追加</button>
+                    </div>
+                    <h4 style="margin-top: 20px; margin-bottom: 10px; color: var(--heading-color);">現在の終点リスト:</h4>
+                    <ul id="current-end-points-list" style="list-style-type: none; padding-left: 0;">
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>コース選択</h2>
+            <div class="course-select-group">
+                <div class="select-wrapper">
+                    <label for="start-point-select">始点:</label>
+                    <select id="start-point-select">
+                        <option value="">選択してください</option>
+                    </select>
+                </div>
+                <div class="select-wrapper">
+                    <label for="end-point-select">終点:</label>
+                    <select id="end-point-select" disabled>
+                        <option value="">始点を先に選択</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div id="content-area" class="card" style="display: none;">
+            <h2>記録エリア</h2>
+            <textarea id="memo-input" placeholder="ここにメモを入力..."></textarea>
+            <div id="checkbox-group" class="checkbox-group">
+                <label><input type="checkbox" id="kino3-check"> キノ3</label>
+                <label><input type="checkbox" id="kino3star-check"> キノ3スター</label>
+                <label><input type="checkbox" id="maebari-check"> 前貼り</label>
+                <label><input type="checkbox" id="dakai-check"> 打開強め</label>
+            </div>
+            <div class="media-input-group">
+                <div>
+                    <label for="image-input">画像を追加 (複数選択可)</label>
+                    <input type="file" id="image-input" accept="image/*" multiple>
+                    <div id="image-preview-container" class="preview-container"></div>
+                </div>
+                <div>
+                    <label for="video-input">動画を追加 (複数選択可)</label>
+                    <input type="file" id="video-input" accept="video/*" multiple>
+                    <div id="video-preview-container" class="preview-container"></div>
+                </div>
+            </div>
+            <button id="save-trip-btn">この内容で保存</button>
+        </div>
+
+        <div id="saved-trips-container">
+            <h2>保存されたコースメモ</h2>
+            <div class="search-wrapper" style="margin-bottom: 20px;">
+                <input type="text" id="search-input" placeholder="始点、終点、メモ内容で検索...">
+            </div>
+            <div id="trips-list">
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
